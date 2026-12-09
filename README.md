@@ -96,9 +96,6 @@
 <p align="center">
   <img src="activity.svg" alt="Commit activity" height="115"/>
 </p>
-<p align="center">
-  <a href="https://github.com/SRIJANM-149/leetcode-solutions"><img src="leetcode.svg" alt="LeetCode stats" height="140"/></a>
-</p>
 
 <p align="center">
   <i>"Talent is something you make bloom, instinct is something you polish."</i><br/>
