@@ -70,6 +70,7 @@
 | 🏦 [**Efficiency–Equity Nexus**](https://github.com/SRIJANM-149/Efficieny-Equity-Nexus) | DEA (CCR and BCC) plus momentum ranking of India's 20 largest banks, in R. |
 | 📉 [**Mean–variance instability**](https://github.com/SRIJANM-149/Estimation-Instability-in-Unconstrained-Mean-Variance-Optimization) | Nifty 50 Markowitz weights over two windows. Same stocks, same maths, very different weights. |
 | 📝 [**Expository-Study**](https://github.com/SRIJANM-149/Expository-Study) | LaTeX notes on the maths I'm reading. |
+| 📚 [**Learning-R**](https://github.com/SRIJANM-149/Learning-R) | My reading list for R: free books, tutorials and lectures sorted by topic, with a study path and every link checked. |
 
 ## 🧠 Currently learning
 
