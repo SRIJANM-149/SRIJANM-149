@@ -66,6 +66,7 @@
 
 | | |
 |---|---|
+| 🎲 [**Scenarizon**](https://github.com/SRIJANM-149/Scenarizon) | Drops a trading strategy, in any language, into 30 hidden markets: no network, no tickers known in advance. Catches look-ahead by deleting the future and checking whether the past changes. Built for the quant track of Genesis 2.0 at SVNIT. |
 | 📐 **GammaDesk** · *planning* | Dealer gamma and delta exposure from CBOE option chains, the gamma flip, and a pre-registered block-bootstrap test of whether the gamma regime predicts the next session. Designed, not built. No results yet. |
 | 🏦 [**Efficiency–Equity Nexus**](https://github.com/SRIJANM-149/Efficieny-Equity-Nexus) | DEA (CCR and BCC) plus momentum ranking of India's 20 largest banks, in R. |
 | 📉 [**Mean–variance instability**](https://github.com/SRIJANM-149/Estimation-Instability-in-Unconstrained-Mean-Variance-Optimization) | Nifty 50 Markowitz weights over two windows. Same stocks, same maths, very different weights. |
