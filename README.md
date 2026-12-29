@@ -82,12 +82,15 @@
 - **Summer School on Mathematical Finance**, IISER Pune (May–Jul 2026), with Dr. Anindya Goswami. Commended for *"critical investigation of optimal portfolio solutions"*.
 - **Finance & Quantitative Modeling for Analysts**, UPenn on Coursera.
 
-## 🛠️ Stack
+## 🛠️ Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,cpp,rust,r,latex,git,linux,vscode&perline=8" alt="Python, C++, Rust, R, LaTeX, Git, Linux, VS Code"/>
+  <img src="stack-languages.svg" alt="Languages: Python, C++, Rust, R" width="49%"/>
+  <img src="stack-scientific.svg" alt="Scientific Python: NumPy, pandas, SciPy" width="49%"/>
+  <img src="stack-modelling.svg" alt="Modelling: scikit-learn, XGBoost, PuLP" width="49%"/>
+  <img src="stack-tools.svg" alt="Development: Git, Linux, VS Code, LaTeX" width="49%"/>
 </p>
-<p align="center"><sub>NumPy · pandas · SciPy · scikit-learn · XGBoost · PuLP &nbsp;|&nbsp; stochastic processes · derivative pricing · yield curves &amp; credit · portfolio optimisation · bootstrap &amp; multiple testing · structural breaks · Monte Carlo · LP/MILP</sub></p>
+<p align="center"><sub>stochastic processes · derivative pricing · yield curves &amp; credit · portfolio optimisation · bootstrap &amp; multiple testing · structural breaks · Monte Carlo · LP/MILP</sub></p>
 
 ## 📊 Stats
 
