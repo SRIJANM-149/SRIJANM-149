@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+      STATS_TOKEN_ORG: ${{ secrets.STATS_TOKEN_ORG }}
     steps:
       - uses: actions/checkout@v4
       - name: Stop if no token is set

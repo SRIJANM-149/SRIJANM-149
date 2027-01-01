@@ -2,20 +2,25 @@
 """Generates stats.svg, langs.svg and activity.svg from the GitHub API, and
 leetcode.svg from LeetCode's public profile data.
 
-Needs GH_TOKEN with read access to the owner's private repos. Only totals are
-written out: no private repo names, messages or code reach the cards.
+Needs GH_TOKEN with read access to the owner's private repos (contents, pull
+requests, issues). STATS_TOKEN_ORG is optional: the same read access to the
+organisation's repos, which adds my commits, pull requests and issues there.
+Only totals are written out: no private repo names, messages or code reach the
+cards.
 """
-import json, os, sys, urllib.error, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
 USER = "SRIJANM-149"
+ORG = "noethermeridian"
 LEETCODE_USER = "Srijan_Q"
 OUT = Path(__file__).resolve().parent.parent
 IST = timezone(timedelta(hours=5, minutes=30))
 TOKEN = os.environ["GH_TOKEN"]
+ORG_TOKEN = os.environ.get("STATS_TOKEN_ORG")
 GOLD, GREY = "#f5b041", "#9a9aa6"
 FONT = "font-family=\"'Segoe UI',Ubuntu,Sans-Serif\""
 BAR = ["#f5b041", "#e59866", "#c39bd3", "#7fb3d5", "#76d7c4", "#9a9aa6", "#ec7063"]
@@ -23,10 +28,10 @@ IGNORED_LANGS = {"Batchfile"}  # helper scripts, not a language I work in
 DIFFICULTY = [("Easy", "#00b8a3"), ("Medium", "#ffc01e"), ("Hard", "#ef4743")]
 
 
-def get(path):
+def get(path, token=TOKEN):
     req = urllib.request.Request(
         "https://api.github.com" + path,
-        headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json"},
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
     )
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -37,37 +42,58 @@ def get(path):
         raise
 
 
-def paged(path):
+def paged(path, token=TOKEN):
     sep = "&" if "?" in path else "?"
     page, out = 1, []
     while True:
-        items = get(f"{path}{sep}per_page=100&page={page}")
+        items = get(f"{path}{sep}per_page=100&page={page}", token)
+        if isinstance(items, dict):  # search results are wrapped
+            items = items["items"]
         out += items
         if len(items) < 100:
             return out
         page += 1
 
 
+def authored(kind):
+    """Count my PRs or issues once each, across everything the tokens can see."""
+    tokens = [TOKEN] + ([ORG_TOKEN] if ORG_TOKEN else [])
+    return len({i["id"] for t in tokens for i in paged(f"/search/issues?q=author:{USER}+type:{kind}", t)})
+
+
+def check_not_lower(s):
+    """GitHub hides what a token can't see instead of failing, so a drop usually means lost access."""
+    card = OUT / "stats.svg"
+    old = card.read_text(encoding="utf-8") if card.exists() else ""
+    for key, name in (("prs", "Pull requests"), ("issues", "Issues")):
+        m = re.search(rf"{name} (\d+)", old)
+        if m and s[key] < int(m[1]):
+            sys.exit(f"{name} fell from {m[1]} to {s[key]}; keeping the old cards. Check that STATS_TOKEN and "
+                     "STATS_TOKEN_ORG are valid. If the drop is real, delete stats.svg and run again.")
+
+
 def collect():
     repos = [r for r in paged("/user/repos?affiliation=owner") if not r["fork"]]
     if not any(r["private"] for r in repos):
         sys.exit("Token sees no private repos; refusing to overwrite the cards with public-only totals.")
+    org_repos = paged(f"/orgs/{ORG}/repos", ORG_TOKEN) if ORG_TOKEN else []
+    if ORG_TOKEN and not any(r["private"] for r in org_repos):
+        print("STATS_TOKEN_ORG sees no private repos; it may still be waiting for approval.")
     shas, days, langs = set(), set(), Counter()
     for r in repos:
-        name = r["full_name"]
-        langs.update({k: v for k, v in get(f"/repos/{name}/languages").items() if k not in IGNORED_LANGS})
-        for c in paged(f"/repos/{name}/commits?author={USER}"):
+        langs.update({k: v for k, v in get(f"/repos/{r['full_name']}/languages").items() if k not in IGNORED_LANGS})
+    for r, token in [(r, TOKEN) for r in repos] + [(r, ORG_TOKEN) for r in org_repos if not r["fork"]]:
+        for c in paged(f"/repos/{r['full_name']}/commits?author={USER}", token):
             if c["sha"] not in shas:
                 shas.add(c["sha"])
                 when = datetime.fromisoformat(c["commit"]["author"]["date"].replace("Z", "+00:00"))
                 days.add(when.astimezone(IST).date())
-    count = lambda q: get(f"/search/issues?q=author:{USER}+type:{q}&per_page=1")["total_count"]
     return {
         "commits": len(shas),
         "repos": len(repos),
         "stars": sum(r["stargazers_count"] for r in repos),
-        "prs": count("pr"),
-        "issues": count("issue"),
+        "prs": authored("pr"),
+        "issues": authored("issue"),
         "days": days,
         "langs": langs,
     }
@@ -183,6 +209,7 @@ def leetcode_svg(lc, asof):
 
 def main():
     s = collect()
+    check_not_lower(s)
     d = max(s["days"])
     last = f"{d:%b} {d.day}, {d.year}"
     (OUT / "stats.svg").write_text(stats_svg(s, last), encoding="utf-8", newline="\n")
