@@ -92,16 +92,6 @@
 </p>
 <p align="center"><sub>stochastic processes · derivative pricing · yield curves &amp; credit · portfolio optimisation · bootstrap &amp; multiple testing · structural breaks · Monte Carlo · LP/MILP</sub></p>
 
-## 📊 Stats
-
-<p align="center">
-  <img src="stats.svg" alt="GitHub stats" height="190"/>
-  <img src="langs.svg" alt="Most used languages" height="190"/>
-</p>
-<p align="center">
-  <img src="activity.svg" alt="Commit activity" height="115"/>
-</p>
-
 <p align="center">
   <i>"Talent is something you make bloom, instinct is something you polish."</i><br/>
   <sub>Ego Jinpachi, Blue Lock</sub>
